@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Traffic Accident Data Analysis</title>
+
+<!-- Internal CSS -->
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #f4f4f4;
+    }
+
+    h1 {
+        color: #333;
+    }
+
+    button {
+        padding: 10px 20px;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin: 20px;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    #output {
+        margin: 20px;
+        font-size: 18px;
+    }
+
+    canvas {
+        max-width: 600px;
+        margin: auto;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>🚦 Traffic Accident Data Analysis</h1>
+
+<button onclick="analyzeData()">Analyze Data</button>
+
+<div id="output"></div>
+
+<canvas id="chart"></canvas>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Internal JavaScript -->
+<script>
+function analyzeData() {
+
+    // Sample dataset
+    let data = [
+        { area: "Urban", weather: "Rainy", severity: "High" },
+        { area: "Rural", weather: "Clear", severity: "Low" },
+        { area: "Urban", weather: "Fog", severity: "Medium" },
+        { area: "Urban", weather: "Clear", severity: "Low" },
+        { area: "Rural", weather: "Rainy", severity: "High" },
+        { area: "Urban", weather: "Fog", severity: "Medium" }
+    ];
+
+    let areaCount = {};
+
+    data.forEach(d => {
+        areaCount[d.area] = (areaCount[d.area] || 0) + 1;
+    });
+
+    // Find max area
+    let maxArea = Object.keys(areaCount).reduce((a, b) =>
+        areaCount[a] > areaCount[b] ? a : b
+    );
+
+    // Display output
+    document.getElementById("output").innerHTML =
+        "<b>Most accident-prone area:</b> " + maxArea;
+
+    // Draw chart
+    let ctx = document.getElementById('chart').getContext('2d');
+
+    // Destroy old chart if exists
+    if (window.myChart) {
+        window.myChart.destroy();
+    }
+
+    window.myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: Object.keys(areaCount),
+            datasets: [{
+                label: 'Accident Count',
+                data: Object.values(areaCount)
+            }]
+        }
+    });
+}
+</script>
+
+</body>
+</html>
